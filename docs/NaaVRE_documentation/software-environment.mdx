@@ -121,7 +121,7 @@ If you wish to try it out with your own virtual lab, [contact us](mailto:vlic@li
 
 The **virtual lab git repository** contains a specification for building the environment. It is a set of [repo2docker](https://repo2docker.readthedocs.io/en/latest/) configuration files, located in the `.binder/` folder. These files are the recipe for building a container image for NaaVRE.
 
-Simple and advanced environments can be expressed:
+Simple and advanced environments can be expressed. For instance:
 - a simple conda `environment.yml` file (example: [NaaVRE/vl-openlab](https://github.com/NaaVRE/vl-openlab/tree/main/.binder)),
 - a R install script (example: [LTER-LIFE/vl-geospatial-toolbox](https://github.com/LTER-LIFE/vl-geospatial-toolbox/tree/main/.binder)),
 - a fully customized Dockerfile (example: [NaaVRE/RAVL-virtual-lab](https://github.com/NaaVRE/RAVL-virtual-lab/tree/main/.binder)),
@@ -129,7 +129,7 @@ Simple and advanced environments can be expressed:
 
 **Virtual lab developers can edit the environment specification** on the git repository. After an update, they can:
 
-- **Build a development version** of the environment and launch it on NaaVRE. This allows them to try out changes without affecting the version of the virtual lab used by others. The development is built on demand on NaaVRE using BinderHub.
+- **Build a development version** of the environment and launch it on NaaVRE. This allows them to try out changes without affecting the version of the virtual lab used by others. The development version is built on demand on NaaVRE using BinderHub.
 - **Create a new release** of the virtual lab. The environment and virtual lab assets are published as a single container image. This image is used for interactive virtual lab sessions (Jupyter Lab) and as base image for containerized workflow components.
 
 ![Self-managed environment diagram](./images/binder_vl_management.png)
@@ -145,9 +145,9 @@ Here are the recommented steps for updating the environment of a virtual lab.
    ![github-action comment: link to launch on naavre (CI tests running)](images/binder_env_action_comment_testing.png)
 
 3. Review the new environment:
-   - If your repo has tests that you trust in `.binder/tests`, you may decide to skip to the next step.
-   - Otherwise, click on the link to start the development version of the environment on NaaVRE. BinderHub will build the updated environment and start a Jupyter Lab instance. If the build fails, you can check the logs to assess whether the failure was caused by recent changes. In Jupyter Lab, you can verify that the new environment behaves as you expect. If not, you can stop Jupyter Lab, push a new commit to the pull request branch, and restart at step 2.
+   - If your repo has tests that you trust in `.binder/tests`, you may decide to skip ahead to the next step.
+   - Otherwise, click on the link to start the development version of the environment on NaaVRE. BinderHub will build the updated environment and start a Jupyter Lab instance. If the build fails, you can check the logs to assess whether the failure was caused by recent changes. In Jupyter Lab, you can verify that the new environment behaves as you expect. If not, you can stop Jupyter Lab, push a new commit to the pull request branch, and restart this step.
 
 4. Merge the pull request ([GitHub documentation](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/merging-a-pull-request)).
 
-5. Create a new release ([GitHub documentation](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository)). A new container image with the environment and virtual labs assets is built and published. You can check the status in the “Actions” tab of your repository (“Build, test and publish Virtual Lab” workflow). Once the build is complete, the new release is used by default when anyone starts the virtual lab.
+5. Create a new release ([GitHub documentation](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository)). A new container image with the environment and virtual lab assets is built and published. You can check the status in the “Actions” tab of your repository (workflow “Build, test and publish Virtual Lab”). Once the build is complete, the new release is used by default when anyone starts the virtual lab on NaaVRE.
