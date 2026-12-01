@@ -79,7 +79,7 @@ install.packages("pracma")
 Packages installed this way will not persist after your virtual lab session ends.
 :::
 
-### Permanent installation
+### Permanent installation (flavor-based)
 To install packages permanently, we need to update the software environment of your virtual lab. This requires that you own a virtual lab.
 
 #### Step 1: Request you own virtual lab
@@ -105,3 +105,49 @@ You can help speed up the process by providing Conda environment files (e.g., en
 If you want to use your own code that is not yet packaged, you can include it in your workflow components by importing it from a file stored in cloud storage.
 See [including dependencies in workflow components](./../create-workflow-components/#including-dependencies-in-workflow-components).
 :::
+
+### Self-managed environment (binder-based)
+
+Self-managed environments can be edited by virtual lab developers, without the involvement of the NaaVRE team.
+They will gradually replace [flavor-based installations](#permanent-installation-flavor-based), which are managed by the NaaVRE team.
+
+:::important
+This is an upcoming NaaVRE feature.
+You can try it out here: [NaaVRE Binder preview](https://binder-poc.naavre.net/vreapp).
+If you wish to try it out with your own virtual lab, [contact us](mailto:vlic@lifewatch.eu).
+:::
+
+#### How it works
+
+The **virtual lab git repository** contains a specification for building the environment. It is a set of [repo2docker](https://repo2docker.readthedocs.io/en/latest/) configuration files, located in the `.binder/` folder. These files are the recipe for building a container image for NaaVRE.
+
+Simple and advanced environments can be expressed:
+- a simple conda `environment.yml` file (example: [NaaVRE/vl-openlab](https://github.com/NaaVRE/vl-openlab/tree/main/.binder)),
+- a R install script (example: [LTER-LIFE/vl-geospatial-toolbox](https://github.com/LTER-LIFE/vl-geospatial-toolbox/tree/main/.binder)),
+- a fully customized Dockerfile (example: [NaaVRE/RAVL-virtual-lab](https://github.com/NaaVRE/RAVL-virtual-lab/tree/main/.binder)),
+- or [anything else supported by repo2docker](https://repo2docker.readthedocs.io/en/latest/configuration/).
+
+**Virtual lab developers can edit the environment specification** on the git repository. After an update, they can:
+
+- **Build a development version** of the environment and launch it on NaaVRE. This allows them to try out changes without affecting the version of the virtual lab used by others. The development is built on demand on NaaVRE using BinderHub.
+- **Create a new release** of the virtual lab. The environment and virtual lab assets are published as a single container image. This image is used for interactive virtual lab sessions (Jupyter Lab) and as base image for containerized workflow components.
+
+![Self-managed environment diagram](./images/binder_vl_management.png)
+
+#### Updating the environment as a virtual lab developer
+
+Here are the recommented steps for updating the environment of a virtual lab.
+
+1. Create a new branch on the VL repository, update the contents of `.binder/`, commit the changes, and open a pull request (see this [GitHub tutorial](https://docs.github.com/en/pull-requests/get-started/pull-request-quickstart)).
+2. Wait for the `github-actions` bot to comment under your pull request:
+
+   ![github-action comment: link to launch on naavre (no CI tests run)](images/binder_env_action_comment_no_testing.png)
+   ![github-action comment: link to launch on naavre (CI tests running)](images/binder_env_action_comment_testing.png)
+
+3. Review the new environment:
+   - If your repo has tests that you trust in `.binder/tests`, you may decide to skip to the next step.
+   - Otherwise, click on the link to start the development version of the environment on NaaVRE. BinderHub will build the updated environment and start a Jupyter Lab instance. If the build fails, you can check the logs to assess whether the failure was caused by recent changes. In Jupyter Lab, you can verify that the new environment behaves as you expect. If not, you can stop Jupyter Lab, push a new commit to the pull request branch, and restart at step 2.
+
+4. Merge the pull request ([GitHub documentation](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/merging-a-pull-request)).
+
+5. Create a new release ([GitHub documentation](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository)). A new container image with the environment and virtual labs assets is built and published. You can check the status in the “Actions” tab of your repository (“Build, test and publish Virtual Lab” workflow). Once the build is complete, the new release is used by default when anyone starts the virtual lab.
