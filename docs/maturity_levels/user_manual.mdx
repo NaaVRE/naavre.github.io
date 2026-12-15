@@ -2,6 +2,7 @@
 sidebar_position: 7
 title: User manual
 ---
+A user manual can be created in the virtual lab by adding a `readme.md` file to the virtual lab git repository.
 The following guidelines can be used to determine the completeness of a user manual.
 
 * The virtual lab is explained from the following viewpoints:
@@ -21,3 +22,17 @@ The following guidelines can be used to determine the completeness of a user man
   * Store the user manual for the virtual lab in the same git repository as the virtual lab assets.
   * The user manual will be made available on [NaaVRE.net](https://naavre.net/) and should be separated from the codebase.
   * Instructions on how to use a single notebook can be stored in the markdown of that notebook.
+
+#### Showing videos in the user manual
+There are three locations in which the `readme.md` of a virtual lab is shown:
+- On github
+- In the virtual lab. Opens by default when the virtual lab is opened in NaaVRE.
+- On the virtual lab detail page in NaaVRE. e.g. [beta.naavre.net/vreapp/vl/openlab](https://beta.naavre.net/vreapp/vl/openlab)
+
+To show videos in the virtual lab and on the virtual lab detail page in NaaVRE `<video>` tags can be used .
+However, `<video>` tags are not supported on github. Therefore, it is recommended to use a link to the video in the `readme.md` file.
+If you do want to use `<video>` tags, follow the following format to display a video in the readme on NaaVRE and in the virtual lab:
+
+```html
+<video src="https://raw.githubusercontent.com/KoenGreuell/vl-test/main/Collaborative-workflow-building.mp4" controls="" preload="metadata" playsinline=""></video>
+```
