@@ -11,8 +11,8 @@ Drag a new draft workflow component onto the canvas:
 ![add draft component](images/add_draft_component.png)
 
 #### Add inputs and outputs to the workflow components.
-To add an output, press the plus icons on the right side of the workflow component.
-To add an input, press the plus icons on the left side of the workflow component:
+To add an input, press the pencil icon on the draft workflow component and then the plus icon right of `Inputs`.
+To add an output, press the pencil icon on the draft workflow component and then the plus icon right of `Outputs`.
 
 ![Add draft input](images/add_draft_component_input.png)
 
@@ -21,10 +21,24 @@ Drag a link from an output of one component to an input of another component:
 
 ![Connect input output](images/connect_input_output.png)
 
-#### Edit the title of the workflow components.
-Click the pencil icon next to the component's title:
+#### Edit the input and output of the workflow components.
+Click the pencil icon next to the components title to open the dialog and edit the name of the input or output in the dialog that opens.
+Similarly you can edit the type of the input or output:
 
-![Edit draft component title](images/edit_draft_component_title.png)
+![Modify IO type](images/modify_io_type.png)
+
+#### Remove an input or output from a workflow component.
+Click the pencil icon next to the components title and click the trash can icon in the dialog:
+
+![Remove input output](images/delete_draft_component_input.png)
+
+#### Edit the title of the workflow components.
+Click the pencil icon next to the component's title and edit the title in the dialog that opens.
+
+![Modify the title](images/update_draft_component_title.png)
+
+#### Edit the description of the workflow components.
+Click the pencil icon next to the component's title and edit the description in the dialog that opens.
 
 #### Remove a workflow component from the canvas.
 Select a workflow component and click DELETE in the component detail panel.
@@ -38,8 +52,10 @@ Select the link and click on the `DELETE` button on the link detail panel:
 
 ![Delete link](images/delete_link.png)
 
+### Limitations
+Users can only edit their own draft workflow components. Draft workflow components shared with a user can be used in a draft workflow, but cannot be edited by that user.
+
 ### Not yet supported features
 Workflow designing will get more features in future versions including:
-- Modifying workflow component input and output titles.
-- Removing inputs and outputs from draft components.
 - Copying a draft workflow component definition to a notebook cell.
+- Copying a draft component.
