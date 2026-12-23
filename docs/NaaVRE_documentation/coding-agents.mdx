@@ -1,0 +1,103 @@
+# Code with an agent
+
+You can let agents write code for you in NaaVRE. Agents can be interacted with in two ways:
+1) Using the command line interface of the agent
+
+![vibe CLI](images/vibe_cli.png)
+
+2) The Jupyter AI agent chat (in the left panel):
+
+![Jupyter ai agent chat](images/jupyter_ai_agent_chat.png)
+
+Most, if not all, AI agents require a paid subscription in order to be used in another platform such as NaaVRE.
+Any agent that has a command line interface should be able to function in NaaVRE.
+Some agents are supported by Jupyter AI, allowing interaction with them through an agent chat window.
+Check the [Jupyter AI agent chat documentation](https://jupyter-ai.readthedocs.io/en/stable/users/chat/index.html#chat-install-agents) for a list of agents supported.
+Agents for which the setup is tested in NaaVRE are documented below.
+
+### Recommendations
+Regardless of the agent you want to use, we recommend the following:
+- Install the agent in `.local` it will be easiest to run the agent, as `.local` is part of the `PATH` environment variable.
+
+:::warning
+The method for installing agents is different from installing software libraries and other dependencies in virtual labs. Do not install software dependencies in the same way as agents. To install software dependencies, see https://naavre.net/docs/NaaVRE_documentation/software-environment/
+:::
+
+
+### Mistral vibe
+To use Mistral Vibe in NaaVRE, you need to install the agent, the agent context protocol adapter and login:
+- In a terminal in the virtual lab, download Mistral Vibe:
+```
+curl -LsSf https://mistral.ai/vibe/install.sh | env PREFIX="$HOME/.local" bash
+```
+- Log into Vibe:
+```
+Vibe
+```
+- Follow the steps of the setup and choose the option `sing in with a device code`.
+- After finishing setup and login, you can use the Vibe command line tool:
+
+![vibe CLI](images/vibe_cli.png)
+
+- To interact with vibe through the Jupyter AI chat window, install the mistral-vibe agent context protocol adapter in a terminal in the virtual lab:
+```
+pip install mistral-vibe
+```
+- Refresh personas in the Jupyter AI chat window:
+
+<img width="284" height="175" alt="image" src="https://github.com/user-attachments/assets/adb4685a-118d-4763-885c-2751ff8555f4" />
+
+- You should now be able to select `Mistral Vibe` in the Jupyter AI chat window:
+
+<img width="388" height="233" alt="image" src="https://github.com/user-attachments/assets/f390aa7a-a925-4916-a623-fe53b65cd645" />
+
+
+### Copilot
+To use Copilot in NaaVRE, you need to install the agent and log in to your GitHub account:
+- In a terminal in the virtual lab, download Copilot to the directory `.local`:
+```
+curl -fsSL https://gh.io/copilot-install | env PREFIX="$HOME/.local" bash
+```
+- From the terminal, start copilot:
+```
+copilot
+```
+- GitHub copilot should start in the terminal and ask you to log in to your GitHub account. Follow the instructions to log in:
+
+![Log into Copilot](images/log_into_copilot.png)
+
+- In the login, use the option `use device code`
+- You should now be able to interact with copilot through the command line interface.
+- To use copilot through the Jupyter AI chat window enter `/refresh-personas` in Jupyter AI chat:
+
+<img width="284" height="175" alt="image" src="https://github.com/user-attachments/assets/adb4685a-118d-4763-885c-2751ff8555f4" />
+
+- You should now be able to select `Copilot` in the Jupyter AI chat window:
+
+![Select copilot as agent](images/select_copilot_as_agent.png)
+
+
+## Claude
+To use Claude in NaaVRE, you need to install the agent, claude-agent-acp and log in to your Anthropic account:
+
+- From a terminal in a virtual lab, install Claude Code:
+```
+curl -fsSL https://claude.ai/install.sh | env PREFIX="$HOME/.local" bash
+```
+Install _claude-agent-acp_:
+```
+npm install --global --prefix "$HOME/.local" @agentclientprotocol/claude-agent-acp
+```
+- Login to claude code
+- You should now be able to interact with claude through the command line interface.
+- To use claude through the Jupyter AI chat window, enter `/refresh-personas` in Jupyter AI chat:
+
+<img width="284" height="175" alt="image" src="https://github.com/user-attachments/assets/adb4685a-118d-4763-885c-2751ff8555f4" />
+
+
+## Debugging
+The following are some common issues when installing agents in NaaVRE and how to fix them:
+- `Command not found`:
+  - Check that `home/jovyan/.local/bin` is part of your path: `echo "$PATH"` and the agent is installed in the directory.
+- Jupyter AI documentation may provide valuable information: https://jupyter-ai.readthedocs.io/en/stable/users/chat/index.html#chat-install-agents
+  - In cases where you need to pick an operating system, NaaVRE runs on Linux.
